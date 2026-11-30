@@ -56,15 +56,21 @@
 
 | Головний екран (список та статистика) | Фільтрація за святом |
 |:---:|:---:|
-| ![Головний екран](screenshots/01_main_screen.png) <br> *Рис. 1 — Головний екран зі списком бажань та зведеною статистикою* | ![Фільтрація за святом](screenshots/02_filter_holiday.png) <br> *Рис. 2 — Фільтрація бажань (наприклад: 🎄 Новий Рік)* |
+| ![Головний екран](<img width="567" height="860" alt="image" src="https://github.com/user-attachments/assets/7ec943f3-45ba-464d-a805-c39aa01690cb" />
+) <br> *Рис. 1 — Головний екран зі списком бажань та зведеною статистикою* | ![Фільтрація за святом](<img width="395" height="793" alt="image" src="https://github.com/user-attachments/assets/6fb48df4-2ddd-47bd-84db-77f5ba40f18c" />
+) <br> *Рис. 2 — Фільтрація бажань (наприклад: 🎄 Новий Рік)* |
 
 | Діалог додавання бажання | Вибір іконки та заповнення |
 |:---:|:---:|
-| ![Додавання бажання](screenshots/03_add_dialog.png) <br> *Рис. 3 — BottomSheet для введення нового бажання* | ![Селектор іконки](screenshots/04_icon_picker.png) <br> *Рис. 4 — Вибір категорії свята та іконки подарунка* |
+| ![Додавання бажання](<img width="366" height="793" alt="image" src="https://github.com/user-attachments/assets/f21fc137-fc06-432e-bdfa-13fd53494ddc" />
+) <br> *Рис. 3 — BottomSheet для введення нового бажання* | ![Селектор іконки](<img width="366" height="793" alt="image" src="https://github.com/user-attachments/assets/13a5b375-6b4e-41f6-8236-89d6ff1d51ef" />
+) <br> *Рис. 4 — Вибір категорії свята та іконки подарунка* |
 
 | Відмітка виконання бажання | Видалення та скасування (Undo) |
 |:---:|:---:|
-| ![Виконане бажання](screenshots/05_item_fulfilled.png) <br> *Рис. 5 — Позначення бажання як «Здійснено! ✨»* | ![Видалення бажання](screenshots/06_delete_undo.png) <br> *Рис. 6 — Діалог підтвердження видалення та Snackbar скасування* |
+| ![Виконане бажання](<img width="379" height="814" alt="image" src="https://github.com/user-attachments/assets/f719dec2-b3d3-4cfb-b037-94863254fd5f" />
+) <br> *Рис. 5 — Позначення бажання як «Здійснено! ✨»* | ![Видалення бажання](<img width="567" height="844" alt="image" src="https://github.com/user-attachments/assets/a4f63a08-aa68-41d7-bf8a-07111fee0f55" />
+) <br> *Рис. 6 — Діалог підтвердження видалення та Snackbar скасування* |
 
 | Запуск сервісу нагадувань | Сповіщення при закритому додатку |
 |:---:|:---:|
@@ -72,7 +78,9 @@
 
 | Порожній стан списку (Empty State) | Додавання в порожній список |
 |:---:|:---:|
-| ![Порожній список](screenshots/09_empty_state.png) <br> *Рис. 9 — Відображення порожнього списку* | ![Додане бажання](screenshots/10_new_item_added.png) <br> *Рис. 10 — Успішно додане нове бажання в список* |
+| ![Порожній список](<img width="384" height="783" alt="image" src="https://github.com/user-attachments/assets/85f5d385-b333-444c-8e99-01acbb3e4fba" />
+) <br> *Рис. 9 — Відображення порожнього списку* | ![Додане бажання](<img width="379" height="795" alt="image" src="https://github.com/user-attachments/assets/a5f2f21f-7307-4c85-8963-b54ca0980c0f" />
+) <br> *Рис. 10 — Успішно додане нове бажання в список* |
 
 ---
 
