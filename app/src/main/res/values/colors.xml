@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="primary_container">#EEF2FF</color>
+    <color name="on_primary_container">#312E81</color>
+
+    <color name="surface_background">#F8FAFC</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_stroke">#E2E8F0</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="price_color">#0D9488</color>
+
+    <color name="holiday_new_year">#DC2626</color>
+    <color name="holiday_new_year_bg">#FEE2E2</color>
+
+    <color name="holiday_birthday">#D97706</color>
+    <color name="holiday_birthday_bg">#FEF3C7</color>
+
+    <color name="holiday_christmas">#16A34A</color>
+    <color name="holiday_christmas_bg">#DCFCE7</color>
+
+    <color name="holiday_other">#7C3AED</color>
+    <color name="holiday_other_bg">#F3E8FF</color>
+
+    <color name="danger">#EF4444</color>
+</resources>

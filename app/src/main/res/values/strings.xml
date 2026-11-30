@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Список Бажань</string>
+    <string name="app_subtitle">Мої бажання на свята</string>
+    <string name="upcoming_holidays">Найближчі свята 2026–2027</string>
+    <string name="wish_list_title">Список Бажань 🎁</string>
+    <string name="add_wish">Додати бажання</string>
+    <string name="add_wish_title">Нове бажання</string>
+    <string name="add_wish_subtitle">Заповніть інформацію про ваше бажання</string>
+    <string name="title_hint">Назва бажання *</string>
+    <string name="desc_hint">Опис (деталі, модель, колір) *</string>
+    <string name="price_hint">Орієнтовна вартість (₴) *</string>
+    <string name="select_holiday">Оберіть свято:</string>
+    <string name="select_icon">Оберіть іконку / зображення:</string>
+    <string name="holiday_hint">Оберіть свято</string>
+    <string name="icon_hint">Оберіть іконку</string>
+    <string name="btn_add">Додати</string>
+    <string name="btn_cancel">Скасувати</string>
+    <string name="btn_delete">Видалити</string>
+    <string name="filter_all">Всі</string>
+    <string name="filter_new_year">🎄 Новий Рік</string>
+    <string name="filter_birthday">🎂 День Народження</string>
+    <string name="filter_christmas">✨ Різдво</string>
+    <string name="filter_other">🎁 Інше</string>
+    <string name="total_wishes">Всього бажань: %1$d</string>
+    <string name="total_cost">Загальна сума: %1$s ₴</string>
+    <string name="price_format">%1$s ₴</string>
+    <string name="empty_list_title">Список бажань порожній</string>
+    <string name="empty_list_subtitle">Натисніть кнопку \"+\", щоб додати своє перше бажання!</string>
+    <string name="field_required">Поле обов\'язкове для заповнення</string>
+    <string name="invalid_price">Введіть коректну ціну</string>
+    <string name="confirm_delete_title">Видалити бажання?</string>
+    <string name="confirm_delete_msg">Ви дійсно хочете видалити \"%1$s\" зі списку?</string>
+</resources>
