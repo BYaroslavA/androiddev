@@ -1,3 +1,4 @@
+<img width="570" height="851" alt="image" src="https://github.com/user-attachments/assets/77898c6d-b4e8-415a-b442-2c1fff77610a" />
 # 🎁 Практична робота №2 — Додаток «Список Бажань» (WishList)
 
 **Дата виконання:** 16.11.2026  
@@ -130,3 +131,5 @@ app/src/main/
    ```bash
    ./gradlew testDebugUnitTest
    ```
+<img width="570" height="851" alt="image" src="https://github.com/user-attachments/assets/cb47b302-f830-4869-bf6e-5e6006ef4fe6" />
+![Uploading image.png…]()
