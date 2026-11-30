@@ -1,10 +1,13 @@
 package com.example.myapplication
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -29,6 +32,15 @@ class MainActivity : AppCompatActivity() {
 
     private val decimalFormat = DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.getDefault()))
 
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            if (isGranted) {
+                startWishReminderService()
+            } else {
+                Snackbar.make(binding.root, R.string.permission_required_msg, Snackbar.LENGTH_LONG).show()
+            }
+        }
+
     private val availableIcons = listOf(
         R.drawable.ic_gift,
         R.drawable.ic_smartphone,
@@ -40,7 +52,7 @@ class MainActivity : AppCompatActivity() {
         R.drawable.ic_sweater,
         R.drawable.ic_camera,
         R.drawable.ic_flight,
-        R.drawable.ic_cake
+        R.drawable.ic_cake,
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,8 +65,62 @@ class MainActivity : AppCompatActivity() {
         initSampleData()
         setupRecyclerView()
         setupFilterChips()
+        setupNotificationActions()
         setupFab()
         updateUI()
+    }
+
+    private fun setupNotificationActions() {
+        binding.toolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.action_service_reminder -> {
+                    checkPermissionAndStartReminder()
+                    true
+                }
+                R.id.action_notify_now -> {
+                    checkPermissionAndShowInstant()
+                    true
+                }
+                else -> false
+            }
+        }
+
+        binding.btnScheduleReminder.setOnClickListener {
+            checkPermissionAndStartReminder()
+        }
+    }
+
+    private fun checkPermissionAndStartReminder() {
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            startWishReminderService()
+        } else {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun checkPermissionAndShowInstant() {
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            WishNotificationService.showInstant(this)
+        } else {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun startWishReminderService() {
+        WishNotificationService.startServiceReminder(this, delaySeconds = 10)
+        Snackbar.make(
+            binding.root,
+            R.string.service_started_msg,
+            Snackbar.LENGTH_LONG
+        ).show()
     }
 
     private fun setupWindowInsets() {

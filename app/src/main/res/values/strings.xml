@@ -30,4 +30,10 @@
     <string name="invalid_price">Введіть коректну ціну</string>
     <string name="confirm_delete_title">Видалити бажання?</string>
     <string name="confirm_delete_msg">Ви дійсно хочете видалити \"%1$s\" зі списку?</string>
+    <string name="menu_reminders">Нагадування</string>
+    <string name="menu_service_reminder">⏰ Запустити сервіс (через 10 с / при закритті)</string>
+    <string name="menu_notify_now">🔔 Показати сповіщення зараз</string>
+    <string name="btn_service_reminder">Нагадати при закритті (сервіс)</string>
+    <string name="service_started_msg">Сервіс запущено! Сповіщення з\'явиться через 10 секунд або якщо ви зараз закриєте додаток 🎁</string>
+    <string name="permission_required_msg">Будь ласка, надайте дозвіл на показ сповіщень у налаштуваннях</string>
 </resources>
