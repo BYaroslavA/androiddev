@@ -1,115 +1,76 @@
-# Малювалка
+# Блокувальник Галереї
 
-Зручний Android-графічний редактор із нескінченним полотном у стилі [tldraw](https://www.tldraw.com/), побудований на **Jetpack Compose** із локальним збереженням даних у **Room (SQLite)**.
-
----
-
-## Скріншот
-
-> Додайте скріншот застосунку до папки `docs/` (наприклад, `docs/screenshot.png`), щоб він відображався нижче:
-
-![Скріншот Малювалки](docs/screenshot.png)
+Android-застосунок із фоновим сервісом (**Foreground Service**), який не дозволяє запускати програму «Галерея» на пристрої. Коли користувач відкриває Галерею, сервіс миттєво перехоплює запуск і показує екран блокування.
 
 ---
 
-## Можливості
+## Скріншоти
 
-### Полотно та навігація
-- **Нескінченне полотно** з адаптивною точковою сіткою та плавним масштабуванням.
-- **Pan & Pinch-to-Zoom**: переміщення та масштабування двома пальцями працюють у будь-якому режимі (а також одним пальцем у режимі «Рука»).
-- **Індикатор масштабу**: скидання до `100%` одним натисканням або автоматичне підлаштування всієї сцени на екран (*Вмістити все*).
-- **Темна і світла тема полотна**, а також окреме перемикання відображення сітки для кожної дошки.
+> Додайте зображення у папку `docs/`, щоб вони відображалися нижче:
 
-### Інструменти малювання
-- **Вибір (`Select`)**:
-  - Переміщення об'єктів перетягуванням.
-  - Зміна розміру за 8 маркерів (або перетягування початкової та кінцевої точок для стрілок і ліній).
-  - Виділення рамкою (*Marquee selection*) для групових дій з об'єктами.
-  - Контекстна панель дій: редагування тексту, дублювання, перенесення на передній/задній план, видалення.
-- **Рука (`Hand`)**: панорамування полотна.
-- **Олівець (`Draw`)**: плавне вільне малювання зі згладжуванням кривими Безьє.
-- **Маркер (`Highlight`)**: напівпрозорий широкий маркер.
-- **Гумка (`Eraser`)**: стирання елементів при проведенні по них із візуальним слідом.
-- **Геометричні фігури**: прямокутник, еліпс, ромб, трикутник (із можливістю додати підпис усередині).
-- **Стрілка (`Arrow`) та Лінія (`Line`)**.
-- **Текст (`Text`) та Стікер (`Note`)**: додавання текстових блоків і кольорових карток-стікерів (подвійний тап по елементу відкриває редактор тексту).
-- **Фіксація інструмента (`Tool Lock`)**: утримання обраного інструмента активним або автоматичне повернення до `Select` після створення фігури.
+### 1. Головний екран керування сервісом та дозволами
+![Головний екран Блокувальника Галереї](docs/screenshot_main.png)
 
-### Панель стилів
-- Кураторська палітра з **12 кольорів** у стилі tldraw.
-- Заливка фігур: **Пусто**, **Тінт** (напівпрозора), **Повна**.
-- Стиль обводки: **суцільна**, **пунктирна**, **крапкова**.
-- Розміри: **S**, **M**, **L**, **XL**.
-- Зміни стилю застосовуються одразу до виділених елементів (із підтримкою Undo/Redo).
-
-### Мульти-дошки та експорт
-- Створення, перейменування, дублювання, очищення та видалення дошок.
-- **Undo / Redo** (до 50 кроків) з атомарним збереженням стану в базі даних.
-- **Експорт у PNG**: збереження полотна до галереї пристрою (`Pictures/Maliuvalka`) через `MediaStore` без зайвих дозволів.
+### 2. Екран блокування при спробі відкрити Галерею
+![Екран блокування Галереї](docs/screenshot_blocked.png)
 
 ---
 
-## Інтеграція Room (SQLite)
+## Як це працює
 
-Локальне персистентне сховище реалізоване на базі **AndroidX Room (`2.8.5`)** + **KSP (`2.3.15`)**:
+1. Користувач надає системні дозволи:
+   - **Доступ до статистики використання (`Usage Access`)** — дозволяє сервісу визначати, яка програма зараз відкрита на екрані.
+   - **Відображення поверх інших вікон (`Overlay`)** — дозволяє фоновому сервісу миттєво перекривати сторонній застосунок на Android 10–17.
+   - **Сповіщення (`POST_NOTIFICATIONS`)** *(опціонально)* — відображає статус сервісу та кнопку «Зупинити» у шторці сповіщень.
+2. Після натискання **«Запустити»** стартує [`GalleryBlockerService`](app/src/main/java/com/example/myapplication/service/GalleryBlockerService.kt) як Foreground Service (`specialUse`).
+3. Сервіс кожні `350 мс` перевіряє активний застосунок через `UsageStatsManager`.
+4. Щойно на передньому плані з'являється будь-який застосунок Галереї, сервіс:
+   - фіксує спробу в лічильнику та оновлює сповіщення;
+   - показує `Toast` із попередженням;
+   - запускає [`BlockedActivity`](app/src/main/java/com/example/myapplication/BlockedActivity.kt), яка перекриває Галерею (кнопка «Назад» веде на головний екран, а не назад у Галерею).
 
-- **`BoardEntity`** (`boards`) — зберігає назву дошки, збережену позицію камери (`panX`, `panY`, `zoom`), налаштування сітки та теми.
-- **`ShapeEntity`** (`shapes`) — кожен елемент полотна зберігається окремим рядком зі зв'язком `ForeignKey` на `BoardEntity` (`onDelete = CASCADE`) та індексом по `boardId`.
-- **`DrawingConverters`** — `@TypeConverter` для enum-полів (`ShapeType`, `FillStyle`, `DashStyle`, `StrokeSize`) і серіалізації списку координат `List<Point2D>`.
-- **`DrawingDao`** — реактивні запити `Flow` (зокрема підрахунок елементів на кожній дошці через `BoardWithCount`), `@Upsert` та `@Transaction` для атомарної заміни фігур при Undo/Redo (`replaceBoardShapes`) і клонування дошки (`duplicateBoard`).
-- **`DrawingRepository`** — керує синхронізацією з Room та автоматично створює вітальну дошку під час першого запуску застосунку.
+---
+
+## Цільові пакети Галереї
+
+[`GalleryPackages`](app/src/main/java/com/example/myapplication/service/GalleryPackages.kt) автоматично знаходить програми з категорії `Intent.CATEGORY_APP_GALLERY` та перевіряє стандартні пакети:
+- `com.google.android.apps.photos` (Google Photos)
+- `com.google.android.apps.photosgo` (Gallery Go)
+- `com.android.gallery3d` / `com.android.gallery` (AOSP Gallery)
+- `com.sec.android.gallery3d` (Samsung Gallery)
+- `com.miui.gallery` (Xiaomi / MIUI Gallery)
+- `com.coloros.gallery3d` / `com.oplus.gallery3d` / `com.oneplus.gallery`
+- `com.huawei.photos`, `com.vivo.gallery`, `org.fossify.gallery` та інші
 
 ---
 
 ## Стек технологій
 
 - **Мова**: Kotlin (AGP `9.5.3` built-in Kotlin)
-- **UI**: Jetpack Compose (`compose-bom:2026.06.00`), Material 3, `material-icons-extended`
-- **Архітектура**: MVVM (`AndroidViewModel`, `StateFlow`, `SharedFlow`, Coroutines)
-- **База даних**: Room (`room-runtime`, `room-ktx`, `room-compiler` через KSP)
+- **UI**: Jetpack Compose, Material 3, Edge-to-Edge
+- **Фонова робота**: Android `Service` (`FOREGROUND_SERVICE_TYPE_SPECIAL_USE`), `UsageStatsManager`, `Handler` + `Looper`
+- **Реактивний стан**: `StateFlow` + `collectAsStateWithLifecycle`
 - **SDK**: `minSdk = 33`, `compileSdk = 37`, `targetSdk = 37`
-- **Gradle**: `9.6.0`
 
 ---
 
-## Структура проєкту
+## Основні файли
 
 ```text
-app/src/main/java/com/example/myapplication/
-├── MainActivity.kt                  # Точка входу, edge-to-edge і MaterialTheme
-├── model/
-│   └── DrawingModels.kt             # Моделі інструментів, фігур, стилів і палітри
-├── data/
-│   ├── DrawingRepository.kt         # Репозиторій та ініціалізація стартової дошки
-│   └── local/
-│       ├── BoardEntity.kt           # Entity дошки та проєкція BoardWithCount
-│       ├── ShapeEntity.kt           # Entity фігури з ForeignKey CASCADE
-│       ├── DrawingConverters.kt     # Room TypeConverters
-│       ├── DrawingDao.kt            # DAO з Flow-запитами та транзакціями
-│       └── MaliuvalkaDatabase.kt    # Singleton RoomDatabase
-├── canvas/
-│   ├── CanvasGeometry.kt            # Координатні перетворення, hit-test, resize
-│   ├── ShapeRenderer.kt             # Відмальовування сітки, фігур, Безьє-штрихів і виділення
-│   └── BoardExporter.kt             # Рендер у Bitmap та експорт PNG через MediaStore
-└── ui/
-    ├── EditorViewModel.kt           # Стан редактора, жести, Undo/Redo, дебаунс камери
-    ├── EditorScreen.kt              # Головний екран редактора
-    └── components/
-        ├── TldrawCanvas.kt          # Інтерактивний мультитач Compose Canvas
-        ├── TldrawToolbars.kt        # Верхня/нижня плаваючі панелі та Style Panel
-        └── BoardsAndDialogs.kt      # BottomSheet дошок і діалог введення тексту
+app/src/main/
+├── AndroidManifest.xml                                  # Дозволи, <queries>, сервіс і BlockedActivity
+└── java/com/example/myapplication/
+    ├── MainActivity.kt                                  # Екран керування сервісом і дозволами
+    ├── BlockedActivity.kt                               # Екран блокування запуску Галереї
+    └── service/
+        ├── GalleryBlockerService.kt                     # Foreground Service моніторингу та блокування
+        └── GalleryPackages.kt                           # Визначення встановлених програм Галереї
 ```
 
 ---
 
-## Збірка та тести
+## Збірка
 
-Збірка debug APK:
 ```bash
 ./gradlew :app:assembleDebug
-```
-
-Запуск unit-тестів (`DrawingConverters` і `CanvasGeometry`):
-```bash
-./gradlew :app:testDebugUnitTest
 ```
