@@ -8,11 +8,11 @@ Android-застосунок із фоновим сервісом (**Foreground 
 
 > Додайте зображення у папку `docs/`, щоб вони відображалися нижче:
 
-### 1. Головний екран керування сервісом та дозволами
-![Головний екран Блокувальника Галереї](docs/screenshot_main.png)
+<img width="258" height="629" alt="image" src="https://github.com/user-attachments/assets/e0a08f2a-02d0-4309-ac1f-9de4654513fc" />
 
-### 2. Екран блокування при спробі відкрити Галерею
-![Екран блокування Галереї](docs/screenshot_blocked.png)
+
+<img width="265" height="751" alt="image" src="https://github.com/user-attachments/assets/27219b2a-b1a2-4060-b814-038b176bf39a" />
+
 
 ---
 
