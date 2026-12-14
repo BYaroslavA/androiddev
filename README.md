@@ -6,7 +6,6 @@
 
 ## Скріншот
 
-> Додайте скріншот застосунку до папки `docs/` (наприклад, `docs/screenshot.png`), щоб він відображався нижче:
 
 ![Скріншот Малювалки](<img width="251" height="664" alt="image" src="https://github.com/user-attachments/assets/7b42f773-f28a-4f66-be70-f1f32a48cede" />
 )
