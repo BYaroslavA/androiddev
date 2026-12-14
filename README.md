@@ -7,8 +7,8 @@
 ## Скріншот
 
 
-![Скріншот Малювалки](<img width="251" height="664" alt="image" src="https://github.com/user-attachments/assets/7b42f773-f28a-4f66-be70-f1f32a48cede" />
-)
+<img width="251" height="664" alt="image" src="https://github.com/user-attachments/assets/23d03541-1d91-41f6-9e00-ccaae0d4ef17" />
+
 
 ---
 
